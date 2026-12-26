@@ -446,109 +446,54 @@
             <!-- Flagship Project: ProMaint Copilot -->
             <div class="card media flagship-card" id="promaint-copilot">
                 <div class="flagship-header">
-                    <div>
-                        <div class="flagship-badges">
-                            <span class="badge-experiment"><span class="pulse-dot-amber"></span> Active AI Experiment / R&D</span>
-                            <span class="badge-live"><span class="pulse-dot-green"></span> Live Production Testbed</span>
-                            <span class="badge-target">🎯 Industrial Engineering, Smart Manufacturing & Plant Operations</span>
-                        </div>
-                        <h3 style="font-size:24px;margin-top:8px;margin-bottom:8px;color:#fff;">ProMaint Copilot — AI Maintenance Assistant & Smart CMMS</h3>
+                    <div class="flagship-badges">
+                        <span class="badge-live"><span class="pulse-dot-green"></span> Live Full-Stack + AI Microservice</span>
                     </div>
+                    <h3 style="font-size:24px;margin-top:8px;margin-bottom:8px;color:#fff;">ProMaint Copilot — AI Maintenance Assistant &amp; Smart CMMS</h3>
                 </div>
 
-                <p style="font-size:15px;color:#dce7f5;line-height:1.6;margin-bottom:16px;">
-                    An experimental AI Maintenance Assistant combining <strong>Generative AI</strong> with a production CMMS to provide real-time machinery fault diagnosis, manual querying, and predictive maintenance guidance for plant engineers.
-                </p>
+                <p class="promaint-summary">Evolved an internal CMMS (React 18, TypeScript, Supabase/PostgreSQL) by extracting AI fault diagnosis into a standalone, schema-validated Python FastAPI microservice hosted live on Render.</p>
 
-                <!-- Genesis & Evolution Story -->
-                <div class="evolution-wrapper">
-                    <div class="evolution-headline">
-                        <span>🚀 Project Evolution & Genesis Journey</span>
+                <section class="promaint-detail" aria-labelledby="architecture-title">
+                    <h4 id="architecture-title">System Architecture</h4>
+                    <div class="architecture-scroll" tabindex="0" role="region" aria-label="System architecture diagram">
+<pre><code>[ProMaint Copilot UI] ── POST /triage ──► [maint-triage-api (FastAPI on Render)]
+   (React + TypeScript)                              │
+           ▲                                         ├─ Pydantic validation (422 on bad input)
+           │                                         ├─ Catalog lookup (verified SKUs &amp; SOPs)
+           └──────── Structured JSON ◄───────────────┴─ Gemini API + Retry/Backoff (502 on failure)</code></pre>
                     </div>
-                    <div class="evolution-steps">
-                        <div class="evolution-step">
-                            <div class="step-label">Phase 1 • Origin</div>
-                            <div class="step-heading">Inventory Web App</div>
-                            <p class="step-text">Started as a real-time spare tracking & maintenance logging web app using Bolt AI & Supabase, slashing plant downtime by <strong>20%</strong>.</p>
-                        </div>
-                        <div class="evolution-arrow">➔</div>
-                        <div class="evolution-step">
-                            <div class="step-label">Phase 2 • Operational Scale</div>
-                            <div class="step-heading">Production Plant CMMS</div>
-                            <p class="step-text">Scaled into a full-fledged enterprise CMMS actively deployed for <strong>30–40 plant engineers & technicians</strong>, managing 250+ PM routines/month.</p>
-                        </div>
-                        <div class="evolution-arrow">➔</div>
-                        <div class="evolution-step active">
-                            <div class="step-label highlight">Phase 3 • Active AI R&D</div>
-                            <div class="step-heading">ProMaint Copilot (GenAI)</div>
-                            <p class="step-text">Supercharged with <strong>Google Gemini API</strong> & <strong>Hugging Face RAG</strong> for instant failure diagnosis, manual querying, and predictive repair protocols.</p>
-                        </div>
-                    </div>
+                </section>
+
+                <section class="promaint-detail" aria-labelledby="engineering-title">
+                    <h4 id="engineering-title">Key Engineering Details</h4>
+                    <ul class="engineering-list">
+                        <li><strong>Strict I/O Contracts:</strong> Validates technician fault notes and enforces structured JSON output (<code>subsystem</code>, <code>severity</code>, <code>probable_causes</code>, <code>recommended_spare_parts</code>, <code>requires_lockout_tagout</code>) using Pydantic.</li>
+                        <li><strong>Hallucination Control:</strong> Grounds spare-part recommendations against a synthetic verified asset/SKU catalog (<code>data/spares_catalog.json</code>) to prevent invented part numbers while protecting confidential plant data.</li>
+                        <li><strong>Fault Tolerance:</strong> Handles transient Gemini API errors (429/5xx) with exponential backoff retries and returns clean HTTP 502 errors instead of raw stack traces.</li>
+                        <li><strong>Decoupled Deployment:</strong> Backend runs as a live REST API on Render (separate from the React/Supabase frontend).</li>
+                    </ul>
+                </section>
+
+                <div class="promaint-links">
+                    <a class="btn" href="https://github.com/dgr0ne/maint_triage_api" target="_blank" rel="noopener noreferrer">Backend API Repo (GitHub)</a>
+                    <!-- Replace with the Render service URL followed by /docs. -->
+                    <span class="btn pending-link" aria-disabled="true" title="Render URL needed">Live API Docs (/docs)</span>
                 </div>
+                <p class="api-note">Note: API runs on Render's free tier; the first request after inactivity may take ~30–50 seconds to wake up.</p>
 
-                <!-- 4 Key Highlights 2x2 Grid -->
-                <div class="highlights-grid">
-                    <div class="highlight-card">
-                        <h4>🤖 Generative AI Maintenance Copilot <span class="badge-experiment" style="font-size:10.5px;padding:2px 8px;margin-left:4px;">Active Experiment</span></h4>
-                        <ul>
-                            <li>Experimenting with <strong>Google Gemini</strong> and <strong>Hugging Face</strong> models to build a domain-specific assistant for heavy machinery diagnostics.</li>
-                            <li><strong>Retrieval-Augmented Troubleshooting (RAG):</strong> Ingests equipment technical documentation and historical breakdown logs so technicians can query failure symptoms in natural language.</li>
-                            <li>Assists field engineers with instant root-cause suggestions, lubricant specifications, and step-by-step repair protocols.</li>
-                        </ul>
-                    </div>
-
-                    <div class="highlight-card">
-                        <h4>🏭 Real-World Production Testbed</h4>
-                        <ul>
-                            <li>Validated on a live enterprise CMMS actively used by <strong>30–40 plant engineers and technicians</strong> daily.</li>
-                            <li>Provides rich historical operational training data from machinery breakdown logs, consumption history, and maintenance checklists.</li>
-                        </ul>
-                    </div>
-
-                    <div class="highlight-card">
-                        <h4>⚙️ Dynamic PM Scheduling Engine</h4>
-                        <ul>
-                            <li>Built a custom calendar algorithm projecting <strong>250+ PM routines/month</strong> across all plant equipment units.</li>
-                            <li>Features dynamic <strong>day-clamping</strong> to eliminate month-end schedule drift (29th–31st) and prevent duplicate work orders.</li>
-                        </ul>
-                    </div>
-
-                    <div class="highlight-card">
-                        <h4>📱 Plant Floor Mobility & Tooling</h4>
-                        <ul>
-                            <li>Integrated mobile camera <strong>HTML5 QR scanner</strong> for instant machine identification directly on the shop floor.</li>
-                            <li>Real-time incident dispatching and client-side vector PDF generation for official plant audit compliance.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Categorized Tech Stack Badges -->
                 <div class="tech-stack-container">
                     <div class="tech-row">
-                        <span class="tech-category-label">AI & LLMs:</span>
+                        <span class="tech-category-label">Tech Stack:</span>
+                        <span class="badge">Python</span>
+                        <span class="badge">FastAPI</span>
+                        <span class="badge">Pydantic</span>
                         <span class="badge">Google Gemini API</span>
-                        <span class="badge">Hugging Face</span>
-                        <span class="badge">RAG / Semantic Search</span>
-                    </div>
-                    <div class="tech-row">
-                        <span class="tech-category-label">Frontend:</span>
+                        <span class="badge">Render</span>
                         <span class="badge">React 18</span>
                         <span class="badge">TypeScript</span>
-                        <span class="badge">Vite</span>
-                        <span class="badge">Tailwind CSS</span>
-                        <span class="badge">Lucide Icons</span>
-                    </div>
-                    <div class="tech-row">
-                        <span class="tech-category-label">Real-time & Data:</span>
                         <span class="badge">Supabase</span>
-                        <span class="badge">PostgreSQL Realtime</span>
-                        <span class="badge">Web Push Notifications</span>
-                    </div>
-                    <div class="tech-row">
-                        <span class="tech-category-label">Industrial Utilities:</span>
-                        <span class="badge">HTML5-QRCode Scanner</span>
-                        <span class="badge">jsPDF</span>
-                        <span class="badge">SheetJS (XLSX)</span>
+                        <span class="badge">PostgreSQL</span>
                     </div>
                 </div>
             </div>
@@ -990,6 +935,18 @@
             .hero{grid-template-columns:minmax(0,1fr);align-items:start}
             .hero>.profile{width:min(100%,960px);justify-self:center;padding:30px clamp(22px,5vw,64px)}
             .hero>.profile p{max-width:880px;margin-inline:auto}
+            .promaint-summary{font-size:15px;color:#dce7f5;line-height:1.6;margin-bottom:16px}
+            .promaint-detail{margin:20px 0}
+            .promaint-detail h4{color:#fff;font-size:17px;margin-bottom:10px}
+            .architecture-scroll{overflow-x:auto;background:rgba(4,15,26,.5);border:1px solid rgba(151,190,215,.18);border-radius:12px;padding:16px}
+            .architecture-scroll pre{margin:0;color:#b7e8df;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+            .engineering-list{padding-left:20px;color:var(--muted);font-size:14px}
+            .engineering-list li+li{margin-top:8px}
+            .engineering-list strong{color:#edf5fb}
+            .engineering-list code{color:#8de8db;overflow-wrap:anywhere}
+            .promaint-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+            .pending-link{background:rgba(255,255,255,.06);color:var(--muted);box-shadow:none;cursor:default}
+            .api-note{font-size:12px;color:var(--muted);margin-top:10px}
             @media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
         </style>
         <footer>
